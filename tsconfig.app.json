@@ -1,26 +1,27 @@
 {
   "compilerOptions": {
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
-    "target": "es2023",
-    "lib": ["ES2023", "DOM"],
-    "module": "esnext",
-    "types": ["vite/client"],
+    "target": "es2023", // indica la version de javascript a la que hayq ue transformar el codigo typescript
+    "lib": ["ES2023", "DOM"], // diccionario de todas las palabras que typescriot debe conocer
+    "module": "esnext", // la manera en las que export e import se escriben en el javascript final
+    "types": ["vite/client"], // diccionario de palabras que estan fuera de javascript o navegador , como por ejemplo vite
     "allowArbitraryExtensions": true,
     "skipLibCheck": true,
 
     /* Bundler mode */
-    "moduleResolution": "bundler",
-    "allowImportingTsExtensions": true,
-    "verbatimModuleSyntax": true,
-    "moduleDetection": "force",
-    "noEmit": true,
-    "jsx": "react-jsx",
+    "moduleResolution": "bundler", // typescript busca el archivo de la misma forma que Vite
+    "allowImportingTsExtensions": true, // permite añadir la extension del archivo al que se hace import
+    "verbatimModuleSyntax": true, // el import pasa al javascript tal cual lo escribo salvo los marcados con type , que se quitan
+    "moduleDetection": "force", // las variables de un archivo que no tienen import o export, se quedan dentro del archivo sin que las conozcan los demas
+    "noEmit": true, // typescript se encarga de revisar los errores de tipado mientras que vite se encarga de pasar el ts a js
+    "jsx": "react-jsx", // como se traduce el codigo de react a javascript
 
     /* Linting */
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "erasableSyntaxOnly": true,
-    "noFallthroughCasesInSwitch": true
+    "noUnusedLocals": true, // para que no hayan variables sin usar
+    "noUnusedParameters": true, // para que no haya paramteros sin usar
+    "erasableSyntaxOnly": true, // prohibe el codigo propio de tyoescript que no se puede pasar a javascript
+    "noFallthroughCasesInSwitch": true, // te avisa de que falta un break en caso de que no lo hayas puesto
+    "strict": true // stric sirve para que no acepte ningun paramtero sin tipo, viene activado por fefecto pero lo escribimos aqui para tener constancia
   },
   "include": ["src"]
 }

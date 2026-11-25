@@ -17,7 +17,8 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "erasableSyntaxOnly": true,
-    "noFallthroughCasesInSwitch": true
+    "noFallthroughCasesInSwitch": true,
+    "strict": true // stric sirve para que no acepte ningun paramtero sin tipo, viene activado por fefecto pero lo escribimos aqui para tener constancia
   },
   "include": ["vite.config.ts"]
 }
