@@ -17,7 +17,7 @@ Cada fase te da tareas pequeñas con un criterio de aceptación; el código lo e
 
 **Cómo leer una tarea.** El identificador (`T4.3`) es fase y número. *Hecho cuando* es el criterio de aceptación. *Para desbloquearte* son las preguntas que deberías saber responder al acabar: si puedes contestarlas, la tarea te ha enseñado lo que tenía que enseñarte.
 
-**Pasos atómicos.** Cada tarea se parte en pasos (`T0.1.1`, `T0.1.2`…) de una sola acción, cada uno con su comprobación. Antes de cada tarea, *Repasa* te dice qué conceptos buscar si no recuerdas cómo se hacía algo: te dice qué mirar, no la solución. Las fases se atomizan cuando llegas a ellas. Ahora mismo está atomizada la Fase 0; las demás mantienen sus tareas grandes hasta que empieces cada una. Puedes pedir pista de un paso concreto: *«pista de T0.1.3»*.
+**Pasos atómicos.** Cada tarea se parte en pasos (`T0.1.1`, `T0.1.2`…) de una sola acción, cada uno con su comprobación. Antes de cada tarea, *Repasa* te dice qué conceptos buscar si no recuerdas cómo se hacía algo: te dice qué mirar, no la solución. Las fases se atomizan cuando llegas a ellas. Ahora mismo están atomizadas las Fases 0 y 1; las demás mantienen sus tareas grandes hasta que empieces cada una. Puedes pedir pista de un paso concreto: *«pista de T0.1.3»*.
 
 ## Antes de empezar: ajustes al proyecto
 
@@ -173,16 +173,121 @@ Cada fase usa solo lo que el curso ya te ha dado, con una excepción deliberada:
 
 *Módulos 3, 4 y 5.* Revisas la configuración de TypeScript y le das al proyecto una estructura por capas. Sigue sin haber React en pantalla: lo último que quieres es depurar tipos y JSX a la vez.
 
-- [ ] **T1.1** Revisa el `tsconfig` de la plantilla y entiende cada opción. *Hecho cuando* `tsc --noEmit` pasa limpio y `strict` está activo de verdad, no solo escrito.
-- [ ] **T1.2** Define el tipo de una tarjeta y el de una columna, y escribe un tablero de ejemplo que los cumpla. *Hecho cuando* el compilador se queja si le quitas un campo obligatorio.
-- [ ] **T1.3** Sustituye `oxlint` por ESLint con `typescript-eslint`. *Hecho cuando* el lint falla ante un `any` explícito.
-- [ ] **T1.4** Añade un formateador y un script para lanzarlo. *Hecho cuando* desordenas a propósito la sangría de un archivo y el script la arregla.
-- [ ] **T1.5** Crea las carpetas por capas y mueve ahí los tipos. *Hecho cuando* el dominio no importa nada de la interfaz; la flecha va siempre hacia dentro.
-- [ ] **T1.6** Provoca tres errores del compilador a propósito y apunta qué te dice cada uno. *Hecho cuando* sabes leer el error sin buscarlo.
-- [ ] **T1.7** Lee tu `package.json` y el lockfile. *Hecho cuando* sabes explicar cada script, por qué cada paquete está en `dependencies` o en `devDependencies`, y qué pasaría si borras el lockfile.
-- [ ] **T1.8** Escribe un script en TypeScript, sin framework, que lea la maqueta con el DOM tipado y cuente las tarjetas de cada columna. *Hecho cuando* usa `querySelector<T>`, importa tus tipos con `import type` y el compilador te obliga a contemplar que un elemento no exista.
-- [ ] **T1.9** Carga ese script de tres formas: compilado con `tsc` sin bundler, empaquetado con esbuild y servido por Vite. *Hecho cuando* puedes explicar, mirando la pestaña Network, cuántas peticiones hace cada una y por qué.
-- [ ] **T1.10** Observa Vite por dentro: cambia un texto con `npm run dev` arrancado, luego construye con `npm run build` y abre `dist`. *Hecho cuando* puedes explicar qué es el HMR, y una función exportada que nadie usa no aparece en el bundle (tree shaking).
+**Dónde apuntas lo que aprendes.** Las explicaciones del `tsconfig` van como comentarios dentro del propio archivo. El resto (errores, `package.json`, peticiones de Network) va en `notas/fase-1.md`, en la raíz del proyecto.
+
+### T1.1 — Leer el tsconfig
+
+*Repasa:* qué es un `tsconfig.json`; `compilerOptions`, `include` y `references`; las opciones `target`, `lib`, `module` y `moduleResolution`; la opción `strict` y las banderas que activa (`noImplicitAny`, `strictNullChecks`…); el comando `tsc -b`.
+
+- [ ] **T1.1.1** Abre `tsconfig.json`. *Comprueba:* sabes decir a qué dos archivos apunta y qué parte del proyecto revisa cada uno.
+- [ ] **T1.1.2** En `tsconfig.app.json`, escribe un comentario encima de cada opción del bloque `Linting` diciendo qué hace. *Comprueba:* cuatro comentarios, uno por opción, en tus palabras.
+- [ ] **T1.1.3** Haz lo mismo con `target`, `lib`, `module` y `types`. *Comprueba:* sabes decir qué cambiaría si `lib` no incluyera `DOM`.
+- [ ] **T1.1.4** Haz lo mismo con el bloque `Bundler mode`. *Comprueba:* sabes decir por qué existe `noEmit` si TypeScript sirve para compilar.
+- [ ] **T1.1.5** Busca `strict` en los dos archivos: no está escrito. Averigua si está activo escribiendo en `src/App.tsx` una función con un parámetro sin tipo y ejecutando `npx tsc -b`. *Comprueba:* sale un error `TS7006`; después borra esa función.
+- [ ] **T1.1.6** Escribe `"strict": true` de forma explícita en los dos archivos, con un comentario que explique por qué, si ya estaba activo. *Comprueba:* `npx tsc -b` termina sin escribir nada.
+- [ ] **T1.1.7** Haz commit.
+
+### T1.2 — Los tipos de tarjeta y columna
+
+*Repasa:* alias de tipo con `type`; tipos de objeto; propiedades opcionales con `?`; arrays tipados (`Cosa[]`); `export`.
+
+- [ ] **T1.2.1** Crea `src/tipos.ts` y define el tipo de una tarjeta con los campos que tiene en tu maqueta. *Comprueba:* cada dato que se ve en una tarjeta de la maqueta tiene su campo.
+- [ ] **T1.2.2** Define el tipo de una columna: su nombre y sus tarjetas. *Comprueba:* usa el tipo de tarjeta, sin repetir sus campos.
+- [ ] **T1.2.3** Crea `src/tableroEjemplo.ts` con una constante que contenga las tres columnas y las seis tarjetas de la maqueta, anotada con tus tipos. *Comprueba:* `npx tsc -b` pasa.
+- [ ] **T1.2.4** Quita a propósito un campo obligatorio de una tarjeta del ejemplo. *Comprueba:* el compilador se queja y sabes decir qué campo falta y dónde; vuelve a ponerlo.
+- [ ] **T1.2.5** Haz commit.
+
+### T1.3 — ESLint en lugar de oxlint
+
+*Repasa:* qué es un linter; `npm uninstall` y `npm install -D`; la configuración «flat» de ESLint (`eslint.config.js`) y su opción `ignores`; la configuración recomendada de `typescript-eslint`; la regla `no-explicit-any`.
+
+- [ ] **T1.3.1** Ejecuta `npm run lint` tal como está. *Comprueba:* sabes decir qué herramienta se ejecuta y qué archivo la configura.
+- [ ] **T1.3.2** Desinstala oxlint y borra su archivo de configuración. *Comprueba:* `package.json` ya no lo menciona y `.oxlintrc.json` no existe.
+- [ ] **T1.3.3** Instala ESLint y `typescript-eslint` como dependencias de desarrollo. *Comprueba:* aparecen en `devDependencies`, no en `dependencies`.
+- [ ] **T1.3.4** Crea `eslint.config.js` con la configuración recomendada de `typescript-eslint`, ignorando la carpeta `dist`. *Comprueba:* `npx eslint .` termina sin errores.
+- [ ] **T1.3.5** Cambia el script `lint` de `package.json` para que lance ESLint. *Comprueba:* `npm run lint` da el mismo resultado que el paso anterior.
+- [ ] **T1.3.6** Escribe a propósito un `any` explícito en `src/tipos.ts`. *Comprueba:* `npm run lint` falla señalando esa línea; después quítalo.
+- [ ] **T1.3.7** Haz commit.
+
+Las reglas de los hooks de React, que oxlint traía activadas, se añaden en la Fase 2, cuando haya hooks que revisar.
+
+### T1.4 — Un formateador
+
+*Repasa:* qué hace un formateador y en qué se diferencia de un linter; Prettier, su archivo de configuración y `.prettierignore`; las opciones `--write` y `--check`.
+
+- [ ] **T1.4.1** Instala Prettier como dependencia de desarrollo. *Comprueba:* aparece en `devDependencies`.
+- [ ] **T1.4.2** Crea su archivo de configuración con al menos una preferencia tuya. *Comprueba:* sabes decir qué cambia esa preferencia.
+- [ ] **T1.4.3** Crea `.prettierignore` para que no toque lo que no escribes tú. *Comprueba:* incluye la carpeta `dist`.
+- [ ] **T1.4.4** Añade a `package.json` un script `format` que formatee y otro `format:check` que solo compruebe. *Comprueba:* `npm run format:check` te dice qué archivos no están formateados.
+- [ ] **T1.4.5** Ejecuta `npm run format`. *Comprueba:* `npm run format:check` pasa.
+- [ ] **T1.4.6** Desordena a propósito la sangría de `src/tipos.ts`, guarda y ejecuta `npm run format`. *Comprueba:* el archivo vuelve a estar ordenado.
+- [ ] **T1.4.7** Haz commit.
+
+### T1.5 — Capas
+
+*Repasa:* arquitectura por capas y la regla de dependencias (las flechas apuntan hacia dentro); rutas relativas en `import`; la búsqueda global de VS Code (`Cmd` + `Shift` + `F`).
+
+- [ ] **T1.5.1** Crea `src/dominio` y mueve ahí `tipos.ts`. *Comprueba:* `npx tsc -b` falla, porque un import se ha quedado apuntando al sitio viejo.
+- [ ] **T1.5.2** Arregla ese import. *Comprueba:* `npx tsc -b` pasa.
+- [ ] **T1.5.3** Crea `src/infraestructura` y mueve ahí el tablero de ejemplo. *Comprueba:* `npx tsc -b` pasa y sabes decir por qué los datos de ejemplo no son dominio.
+- [ ] **T1.5.4** Crea `src/interfaz` y mueve ahí `App.tsx`. *Comprueba:* `npx tsc -b` pasa y `npm run dev` arranca sin errores en la consola del navegador.
+- [ ] **T1.5.5** Busca todos los `import` que hay dentro de `src/dominio`. *Comprueba:* ninguno apunta a otra capa.
+- [ ] **T1.5.6** Haz commit.
+
+La capa de aplicación todavía no tiene nada que guardar: nace en la Fase 3, con el primer caso de uso.
+
+### T1.6 — Leer los errores del compilador
+
+*Repasa:* las partes de un error de `tsc` (archivo, línea, columna, código `TS` y mensaje).
+
+- [ ] **T1.6.1** Crea `notas/fase-1.md`. Asigna un número al título de una tarjeta del ejemplo y ejecuta `npx tsc -b`. *Comprueba:* apuntas el código del error y qué dice, en tus palabras; después deshaces el cambio.
+- [ ] **T1.6.2** Escribe mal a propósito el nombre de un campo al leerlo de una tarjeta. *Comprueba:* apuntas el error y la sugerencia que te da el compilador; deshaces.
+- [ ] **T1.6.3** En `src/main.tsx`, lee el `textContent` de lo que devuelve `document.querySelector('h1')`. *Comprueba:* apuntas el error y por qué el compilador cree que podría no haber nada; deshaces.
+- [ ] **T1.6.4** Haz commit de las notas.
+
+### T1.7 — package.json y el lockfile
+
+*Repasa:* los campos `name`, `type`, `scripts`, `dependencies` y `devDependencies`; las versiones semánticas y los símbolos `^` y `~`; para qué sirve `package-lock.json`; `npm install` frente a `npm ci`.
+
+- [ ] **T1.7.1** Ejecuta cada script de `package.json`. *Comprueba:* en tus notas hay una frase por script que dice qué hace.
+- [ ] **T1.7.2** Mira en qué lista está cada paquete. *Comprueba:* apuntas la regla que decide si un paquete va en `dependencies` o en `devDependencies`.
+- [ ] **T1.7.3** Fíjate en el símbolo delante de cada versión. *Comprueba:* sabes decir qué versiones de TypeScript aceptaría `~7.0.2` y cuáles aceptaría `^7.0.2`.
+- [ ] **T1.7.4** Busca `node_modules/react"` en `package-lock.json` y compara su versión con la de `package.json`. *Comprueba:* apuntas qué guarda el lockfile que `package.json` no guarda, y qué pasaría si lo borraras.
+- [ ] **T1.7.5** Haz commit de las notas.
+
+### T1.8 — Un script con el DOM tipado
+
+*Repasa:* `<script type="module">`; `document.querySelector` y `querySelectorAll`, y su versión genérica (`querySelector<HTMLElement>`); `textContent`; estrechar tipos con un `if` (*narrowing*) en lugar de `!`; `import type` y la opción `verbatimModuleSyntax`.
+
+- [ ] **T1.8.1** Crea `src/interfaz/contarTarjetas.ts` con un `console.log` de prueba y cárgalo desde `maqueta/index.html`. *Comprueba:* ves el mensaje en la consola de `localhost:5173/maqueta/`.
+- [ ] **T1.8.2** Selecciona las columnas del tablero. *Comprueba:* la consola muestra cuántas hay: 3.
+- [ ] **T1.8.3** Para cada columna, busca su título con `querySelector` tipado y escríbelo en la consola. *Comprueba:* el compilador te avisa de que el título podría no existir, y lo resuelves con un `if`, sin `!`.
+- [ ] **T1.8.4** Cuenta las tarjetas de cada columna. *Comprueba:* la consola dice lo mismo que tu tabla «Resumen del sprint».
+- [ ] **T1.8.5** Importa uno de tus tipos del dominio y úsalo en el script. *Comprueba:* sin `type` en el import, el compilador se queja; con `type`, `npx tsc -b` y `npm run lint` pasan.
+- [ ] **T1.8.6** Haz commit.
+
+### T1.9 — El mismo script, de tres formas
+
+*Repasa:* qué hace `tsc` al compilar (y qué queda de los tipos en el `.js`); su opción `--outDir`; qué es un bundler; esbuild y su opción `--bundle`; la pestaña Network de DevTools y su filtro por tipo.
+
+- [ ] **T1.9.1** Con el script servido por Vite, abre Network, recarga la maqueta y mira las peticiones de JavaScript. *Comprueba:* apuntas cuántas son y de dónde sale cada una.
+- [ ] **T1.9.2** Compila el script con `tsc` a la carpeta `maqueta/compilado`. *Comprueba:* hay un `.js`, y apuntas en qué se diferencia del `.ts`.
+- [ ] **T1.9.3** Cambia el `<script>` de la maqueta para que cargue ese `.js`. *Comprueba:* la consola dice lo mismo, y apuntas qué peticiones salen ahora en Network.
+- [ ] **T1.9.4** Instala esbuild como dependencia de desarrollo y empaqueta el script en un solo archivo dentro de `maqueta/empaquetado`. *Comprueba:* sale un único `.js`.
+- [ ] **T1.9.5** Cambia el `<script>` para que cargue el empaquetado. *Comprueba:* la consola dice lo mismo, y apuntas las peticiones.
+- [ ] **T1.9.6** Deja el `<script>` como en T1.8 y añade las dos carpetas generadas a `.gitignore`. *Comprueba:* en tus notas hay una tabla con las tres formas, sus peticiones y el porqué; `git status` no muestra las carpetas generadas.
+- [ ] **T1.9.7** Haz commit.
+
+### T1.10 — Vite por dentro
+
+*Repasa:* qué es el HMR (*hot module replacement*); `npm run build` y la carpeta `dist`; los nombres de archivo con *hash*; el minificado; el *tree shaking*.
+
+- [ ] **T1.10.1** Con `npm run dev` arrancado y `localhost:5173` abierto, cambia el color de fondo en `src/index.css` y guarda. *Comprueba:* la página cambia sin recargarse entera, y apuntas qué mensaje sale en la consola.
+- [ ] **T1.10.2** Ejecuta `npm run build` y abre la carpeta `dist`. *Comprueba:* sabes decir qué es cada archivo y por qué sus nombres llevan letras raras.
+- [ ] **T1.10.3** Crea un archivo de prueba con dos funciones exportadas que devuelvan dos textos fáciles de buscar, importa solo una desde `src/main.tsx` y úsala. *Comprueba:* `npm run dev` funciona igual.
+- [ ] **T1.10.4** Vuelve a construir y busca los dos textos dentro de `dist`. *Comprueba:* solo aparece el de la función que usas.
+- [ ] **T1.10.5** Borra el archivo de prueba y su import, y deja el color de fondo como estaba. *Comprueba:* `npx tsc -b` pasa.
+- [ ] **T1.10.6** Haz commit y push.
 
 **Para desbloquearte.** ¿Qué te da exactamente `strict` que no tenías, y cuál de sus banderas te va a doler más al principio? ¿Por qué `import type` existe si `import` ya funciona? ¿Qué diferencia hay entre un linter y un formateador? Si el dominio no puede importar de la interfaz, ¿dónde vive la función que mueve una tarjeta de columna? ¿Qué pasa en la pestaña Network cuando Vite sirve en desarrollo y qué cambia al construir para producción?
 
