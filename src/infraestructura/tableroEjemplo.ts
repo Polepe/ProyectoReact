@@ -1,4 +1,4 @@
-import type { Column } from "./tipos";
+import type { Column } from "../dominio/tipos";
 
 export const columns: Column[] = [
   {
