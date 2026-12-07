@@ -9,4 +9,4 @@ nos hemos equivocado escribiendo la propiedad de Card title, nos avisa de que es
 
 ## TS2531
 
-El objeto puede devolver null
+El objeto puede devolver null. si en la página no hay ningún h1, querySelector devuelve null, y el compilador no puede ver el HTML, así que se pone en lo peor.
