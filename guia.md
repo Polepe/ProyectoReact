@@ -1,7 +1,7 @@
 # Tablero de tareas — guía por fases
 
 > Copia local de la guía. Versión editable y comentable: https://claude.ai/artifact/4EDthFTfHLdPJHukTFZkt7
-> Última sincronización: 2026-11-24. Si cambias una de las dos, avísame para mantenerlas iguales.
+> Última sincronización: 2026-12-02. Si cambias una de las dos, avísame para mantenerlas iguales.
 
 ## Cómo usar esta guía
 
@@ -23,7 +23,7 @@ Cada fase te da tareas pequeñas con un criterio de aceptación; el código lo e
 
 El scaffold ya está en TypeScript; queda una herramienta que no encaja con el curso.
 
-**Ya está en TypeScript.** El proyecto usa la plantilla `react-ts` de Vite con TypeScript 7, y `npm run build` pasa primero por `tsc -b`. La Fase 0 sigue siendo HTML puro. En la Fase 1 no creas el `tsconfig`: revisas el que hay y entiendes cada opción.
+**Ya está en TypeScript.** El proyecto usa la plantilla `react-ts` de Vite con TypeScript (la plantilla traía la 7; en T1.3.3 se bajó a la 6.0 porque `typescript-eslint` aún no admite la 7), y `npm run build` pasa primero por `tsc -b`. La Fase 0 sigue siendo HTML puro. En la Fase 1 no creas el `tsconfig`: revisas el que hay y entiendes cada opción.
 
 **Trae `oxlint` y el curso usa ESLint.** El módulo 4 da ESLint con `typescript-eslint` y el 21 da Biome en el monorepo. Lo sustituirás en la Fase 1.
 
@@ -202,8 +202,8 @@ Cada fase usa solo lo que el curso ya te ha dado, con una excepción deliberada:
 *Repasa:* qué es un linter; `npm uninstall` y `npm install -D`; la configuración «flat» de ESLint (`eslint.config.js`) y su opción `ignores`; la configuración recomendada de `typescript-eslint`; la regla `no-explicit-any`.
 
 - [ ] **T1.3.1** Ejecuta `npm run lint` tal como está. *Comprueba:* sabes decir qué herramienta se ejecuta y qué archivo la configura.
-- [ ] **T1.3.2** Desinstala oxlint y borra su archivo de configuración. *Comprueba:* `package.json` ya no lo menciona y `.oxlintrc.json` no existe.
-- [ ] **T1.3.3** Instala ESLint y `typescript-eslint` como dependencias de desarrollo. *Comprueba:* aparecen en `devDependencies`, no en `dependencies`.
+- [ ] **T1.3.2** Desinstala oxlint y borra su archivo de configuración. *Comprueba:* `devDependencies` ya no lo menciona (el script `lint` se cambia en T1.3.5) y `.oxlintrc.json` no existe.
+- [ ] **T1.3.3** Instala ESLint y `typescript-eslint` como dependencias de desarrollo. Si npm se queja de la versión de TypeScript (`ERESOLVE`), cambia antes TypeScript a la 6.0: `typescript-eslint` todavía no admite la 7. *Comprueba:* aparecen en `devDependencies`, no en `dependencies`.
 - [ ] **T1.3.4** Crea `eslint.config.js` con la configuración recomendada de `typescript-eslint`, ignorando la carpeta `dist`. *Comprueba:* `npx eslint .` termina sin errores.
 - [ ] **T1.3.5** Cambia el script `lint` de `package.json` para que lance ESLint. *Comprueba:* `npm run lint` da el mismo resultado que el paso anterior.
 - [ ] **T1.3.6** Escribe a propósito un `any` explícito en `src/tipos.ts`. *Comprueba:* `npm run lint` falla señalando esa línea; después quítalo.
@@ -251,7 +251,7 @@ La capa de aplicación todavía no tiene nada que guardar: nace en la Fase 3, co
 
 - [ ] **T1.7.1** Ejecuta cada script de `package.json`. *Comprueba:* en tus notas hay una frase por script que dice qué hace.
 - [ ] **T1.7.2** Mira en qué lista está cada paquete. *Comprueba:* apuntas la regla que decide si un paquete va en `dependencies` o en `devDependencies`.
-- [ ] **T1.7.3** Fíjate en el símbolo delante de cada versión. *Comprueba:* sabes decir qué versiones de TypeScript aceptaría `~7.0.2` y cuáles aceptaría `^7.0.2`.
+- [ ] **T1.7.3** Fíjate en el símbolo delante de cada versión. *Comprueba:* sabes decir qué versiones de TypeScript aceptaría `~6.0.3` y cuáles aceptaría `^6.0.3`.
 - [ ] **T1.7.4** Busca `node_modules/react"` en `package-lock.json` y compara su versión con la de `package.json`. *Comprueba:* apuntas qué guarda el lockfile que `package.json` no guarda, y qué pasaría si lo borraras.
 - [ ] **T1.7.5** Haz commit de las notas.
 
